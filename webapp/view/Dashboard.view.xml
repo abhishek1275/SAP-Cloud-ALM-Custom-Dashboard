@@ -1,0 +1,639 @@
+<mvc:View controllerName="com.company.cloudalmdashboard.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:card="sap.f.cards"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:vizFeeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:vizData="sap.viz.ui5.data"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page id="page" title="{i18n>title}"
+    showHeader="false"
+        backgroundDesign="Solid">
+
+        <content>
+            <VBox id="_IDGenVBox">
+
+                <!-- ═══ HEADER ══════════════════════════════ -->
+                <Toolbar id="_IDGenToolbar"
+                    style="background-color:#0070f2; padding:8px 16px;">
+                    <Title id="_IDGenTitle"
+                        text="☁ SAP Cloud ALM Dashboard"
+                        level="H2"
+                        style="color:white;"/>
+                    <ToolbarSpacer id="_IDGenToolbarSpacer"/>
+                    <Button id="_IDGenButton"
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        type="Default"
+                        press="onRefresh"/>
+                </Toolbar>
+
+                <VBox id="_IDGenVBox1" class="sapUiMediumMarginBegin sapUiMediumMarginEnd sapUiSmallMarginTop">
+
+                <!-- ═══ KPI CARDS ════════════════════════════ -->
+                <HBox id="_IDGenHBox"
+                    wrap="Wrap"
+                    width="100%"
+                    class="sapUiSmallMarginBottom">
+
+                    <!-- Requirements KPI -->
+                    <VBox id="_IDGenVBox2"
+                        width="33%"
+                        class="sapUiSmallMarginEnd">
+                        <f:Card id="_IDGenCard">
+                            <f:header>
+                                <card:Header id="_IDGenHeader"
+                                    title="Requirements"
+                                    subtitle="Status Overview"
+                                    iconSrc="sap-icon://requirement"
+                                    iconDisplayShape="Circle"
+                                    iconBackgroundColor="Accent1"/>
+                            </f:header>
+                            <f:content>
+                                <VBox id="_IDGenVBox3" class="sapUiSmallMargin">
+                                    <HBox id="_IDGenHBox1" alignItems="Center">
+                                        <Title id="_IDGenTitle1"
+                                            text="{dashboard>/requirements/total}"
+                                            level="H1"
+                                            class="sapUiSmallMarginEnd"
+                                            style="font-size:2.5rem; color:#0070f2;"/>
+                                        <Label id="_IDGenLabel" text="Total"/>
+                                    </HBox>
+                                    <HBox id="_IDGenHBox2"
+                                        width="100%"
+                                        style="border-top:1px solid #e5e5e5; margin:8px 0;"/>
+                                    <HBox id="_IDGenHBox3"
+                                        justifyContent="SpaceBetween"
+                                        width="100%">
+                                        <VBox id="_IDGenVBox4" alignItems="Center">
+                                            <Title id="_IDGenTitle2"
+                                                text="{dashboard>/requirements/open}"
+                                                level="H3"
+                                                style="color:#e9730c;"/>
+                                            <Label id="_IDGenLabel1" text="Open"/>
+                                        </VBox>
+                                        <VBox id="_IDGenVBox5" alignItems="Center">
+                                            <Title id="_IDGenTitle3"
+                                                text="{dashboard>/requirements/inProgress}"
+                                                level="H3"
+                                                style="color:#0070f2;"/>
+                                            <Label id="_IDGenLabel2" text="In Progress"/>
+                                        </VBox>
+                                        <VBox id="_IDGenVBox6" alignItems="Center">
+                                            <Title id="_IDGenTitle4"
+                                                text="{dashboard>/requirements/done}"
+                                                level="H3"
+                                                style="color:#256f3a;"/>
+                                            <Label id="_IDGenLabel3" text="Done"/>
+                                        </VBox>
+                                    </HBox>
+                                    <VBox id="_IDGenVBox7" class="sapUiSmallMarginTop">
+                                        <Label id="_IDGenLabel4" text="{= 'Completion: ' + ${dashboard>/requirements/completionRate} + '%'}"/>
+                                        <ProgressIndicator id="_IDGenProgressIndicator"
+                                            percentValue="{dashboard>/requirements/completionRate}"
+                                            showValue="false"
+                                            state="Success"
+                                            height="0.5rem"
+                                            class="sapUiTinyMarginTop"/>
+                                    </VBox>
+                                </VBox>
+                            </f:content>
+                        </f:Card>
+                    </VBox>
+
+                    <!-- Projects KPI -->
+                    <VBox id="_IDGenVBox8"
+                        width="33%"
+                        class="sapUiSmallMarginEnd">
+                        <f:Card id="_IDGenCard1">
+                            <f:header>
+                                <card:Header id="_IDGenHeader1"
+                                    title="Projects"
+                                    subtitle="Portfolio Status"
+                                    iconSrc="sap-icon://project-definition-triangle"
+                                    iconDisplayShape="Circle"
+                                    iconBackgroundColor="Accent2"/>
+                            </f:header>
+                            <f:content>
+                                <VBox id="_IDGenVBox9" class="sapUiSmallMargin">
+                                    <HBox id="_IDGenHBox4" alignItems="Center">
+                                        <Title id="_IDGenTitle5"
+                                            text="{dashboard>/projects/total}"
+                                            level="H1"
+                                            class="sapUiSmallMarginEnd"
+                                            style="font-size:2.5rem; color:#0070f2;"/>
+                                        <Label id="_IDGenLabel5" text="Total"/>
+                                    </HBox>
+                                    <HBox id="_IDGenHBox5"
+                                        width="100%"
+                                        style="border-top:1px solid #e5e5e5; margin:8px 0;"/>
+                                    <HBox id="_IDGenHBox6"
+                                        justifyContent="SpaceBetween"
+                                        width="100%">
+                                        <VBox id="_IDGenVBox10" alignItems="Center">
+                                            <Title id="_IDGenTitle6"
+                                                text="{dashboard>/projects/active}"
+                                                level="H3"
+                                                style="color:#256f3a;"/>
+                                            <Label id="_IDGenLabel6" text="Active"/>
+                                        </VBox>
+                                        <VBox id="_IDGenVBox11" alignItems="Center">
+                                            <Title id="_IDGenTitle7"
+                                                text="{dashboard>/projects/completed}"
+                                                level="H3"
+                                                style="color:#0070f2;"/>
+                                            <Label id="_IDGenLabel7" text="Completed"/>
+                                        </VBox>
+                                        <VBox id="_IDGenVBox12" alignItems="Center">
+                                            <Title id="_IDGenTitle8"
+                                                text="{dashboard>/projects/onHold}"
+                                                level="H3"
+                                                style="color:#bb0000;"/>
+                                            <Label id="_IDGenLabel8" text="On Hold"/>
+                                        </VBox>
+                                    </HBox>
+                                    <VBox id="_IDGenVBox13" class="sapUiSmallMarginTop">
+                                        <Label id="_IDGenLabel9" text="{= 'Completion: ' + ${dashboard>/projects/completionRate} + '%'}"/>
+                                        <ProgressIndicator id="_IDGenProgressIndicator1"
+                                            percentValue="{dashboard>/projects/completionRate}"
+                                            showValue="false"
+                                            state="Information"
+                                            height="0.5rem"
+                                            class="sapUiTinyMarginTop"/>
+                                    </VBox>
+                                </VBox>
+                            </f:content>
+                        </f:Card>
+                    </VBox>
+
+                    <!-- Processes KPI -->
+                    <VBox id="_IDGenVBox14" width="33%">
+                        <f:Card id="_IDGenCard2">
+                            <f:header>
+                                <card:Header id="_IDGenHeader2"
+                                    title="Processes"
+                                    subtitle="Scope Coverage"
+                                    iconSrc="sap-icon://business-objects-experience"
+                                    iconDisplayShape="Circle"
+                                    iconBackgroundColor="Accent3"/>
+                            </f:header>
+                            <f:content>
+                                <VBox id="_IDGenVBox15" class="sapUiSmallMargin">
+                                    <HBox id="_IDGenHBox7" alignItems="Center">
+                                        <Title id="_IDGenTitle9"
+                                            text="{dashboard>/processes/total}"
+                                            level="H1"
+                                            class="sapUiSmallMarginEnd"
+                                            style="font-size:2.5rem; color:#0070f2;"/>
+                                        <Label id="_IDGenLabel10" text="Total"/>
+                                    </HBox>
+                                    <HBox id="_IDGenHBox8"
+                                        width="100%"
+                                        style="border-top:1px solid #e5e5e5; margin:8px 0;"/>
+                                    <HBox id="_IDGenHBox9"
+                                        justifyContent="SpaceBetween"
+                                        width="100%">
+                                        <VBox id="_IDGenVBox16" alignItems="Center">
+                                            <Title id="_IDGenTitle10"
+                                                text="{dashboard>/processes/inScope}"
+                                                level="H3"
+                                                style="color:#256f3a;"/>
+                                            <Label id="_IDGenLabel11" text="In Scope"/>
+                                        </VBox>
+                                        <VBox id="_IDGenVBox17" alignItems="Center">
+                                            <Title id="_IDGenTitle11"
+                                                text="{dashboard>/processes/outScope}"
+                                                level="H3"
+                                                style="color:#e9730c;"/>
+                                            <Label id="_IDGenLabel12" text="Out of Scope"/>
+                                        </VBox>
+                                        <VBox id="_IDGenVBox18" alignItems="Center">
+                                            <Title id="_IDGenTitle12"
+                                                text="{= ${dashboard>/processes/coverage} + '%'}"
+                                                level="H3"
+                                                style="color:#0070f2;"/>
+                                            <Label id="_IDGenLabel13" text="Coverage"/>
+                                        </VBox>
+                                    </HBox>
+                                    <VBox id="_IDGenVBox19" class="sapUiSmallMarginTop">
+                                        <Label id="_IDGenLabel14" text="{= 'Coverage: ' + ${dashboard>/processes/coverage} + '%'}"/>
+                                        <ProgressIndicator id="_IDGenProgressIndicator2"
+                                            percentValue="{dashboard>/processes/coverage}"
+                                            showValue="false"
+                                            state="Success"
+                                            height="0.5rem"
+                                            class="sapUiTinyMarginTop"/>
+                                    </VBox>
+                                </VBox>
+                            </f:content>
+                        </f:Card>
+                    </VBox>
+
+                </HBox>
+
+                <!-- ═══ CHARTS ROW ═══════════════════════════ -->
+                <HBox id="_IDGenHBox10"
+                    wrap="Wrap"
+                    width="100%"
+                    class="sapUiSmallMarginBottom">
+
+                    <!-- Requirements Bar Chart -->
+                    <VBox id="_IDGenVBox20"
+                        width="33%"
+                        class="sapUiSmallMarginEnd">
+                        <f:Card id="_IDGenCard3">
+                            <f:header>
+                                <card:Header id="_IDGenHeader3"
+                                    title="Requirements"
+                                    subtitle="By Status"/>
+                            </f:header>
+                            <f:content>
+                                <VBox id="_IDGenVBox21" class="sapUiSmallMargin">
+
+                                    <!-- Filter Dropdown -->
+                                    <HBox id="_IDGenHBox11"
+                                        alignItems="Center"
+                                        class="sapUiSmallMarginBottom">
+                                        <Label id="_IDGenLabel15"
+                                            text="Filter: "
+                                            class="sapUiSmallMarginEnd"/>
+                                        <Select
+                                            id="reqChartFilter"
+                                            width="180px"
+                                            change="onReqChartFilterChange">
+                                            <core:Item id="_IDGenItem"
+                                                key="ALL"
+                                                text="All Status"/>
+                                            <core:Item id="_IDGenItem1"
+                                                key="OPEN"
+                                                text="Open Only"/>
+                                            <core:Item id="_IDGenItem2"
+                                                key="IN_PROGRESS"
+                                                text="In Progress Only"/>
+                                            <core:Item id="_IDGenItem3"
+                                                key="DONE"
+                                                text="Done Only"/>
+                                        </Select>
+                                    </HBox>
+
+                                    <!-- Bar Chart -->
+                                    <viz:VizFrame
+                                        id="reqBarChart"
+                                        uiConfig="{applicationSet:'fiori'}"
+                                        height="250px"
+                                        width="100%"
+                                        vizType="bar">
+                                        <viz:dataset>
+                                            <vizData:FlattenedDataset id="_IDGenFlattenedDataset"
+                                                data="{dashboard>/charts/requirements}">
+                                                <vizData:dimensions>
+                                                    <vizData:DimensionDefinition id="_IDGenDimensionDefinition"
+                                                        name="Status"
+                                                        value="{dashboard>label}"/>
+                                                </vizData:dimensions>
+                                                <vizData:measures>
+                                                    <vizData:MeasureDefinition id="_IDGenMeasureDefinition"
+                                                        name="Count"
+                                                        value="{dashboard>value}"/>
+                                                </vizData:measures>
+                                            </vizData:FlattenedDataset>
+                                        </viz:dataset>
+                                        <viz:feeds>
+                                            <vizFeeds:FeedItem id="_IDGenFeedItem"
+                                                uid="categoryAxis"
+                                                type="Dimension"
+                                                values="Status"/>
+                                            <vizFeeds:FeedItem id="_IDGenFeedItem1"
+                                                uid="valueAxis"
+                                                type="Measure"
+                                                values="Count"/>
+                                        </viz:feeds>
+                                    </viz:VizFrame>
+
+                                </VBox>
+                            </f:content>
+                        </f:Card>
+                    </VBox>
+
+                    <!-- Projects Bar Chart -->
+                    <VBox id="_IDGenVBox22"
+                        width="33%"
+                        class="sapUiSmallMarginEnd">
+                        <f:Card id="_IDGenCard4">
+                            <f:header>
+                                <card:Header id="_IDGenHeader4"
+                                    title="Projects"
+                                    subtitle="By Completion"/>
+                            </f:header>
+                            <f:content>
+                                <VBox id="_IDGenVBox23" class="sapUiSmallMargin">
+
+                                    <!-- Filter Dropdown -->
+                                    <HBox id="_IDGenHBox12"
+                                        alignItems="Center"
+                                        class="sapUiSmallMarginBottom">
+                                        <Label id="_IDGenLabel16"
+                                            text="Filter: "
+                                            class="sapUiSmallMarginEnd"/>
+                                        <Select
+                                            id="projChartFilter"
+                                            width="180px"
+                                            change="onProjChartFilterChange">
+                                            <core:Item id="_IDGenItem4"
+                                                key="ALL"
+                                                text="All Projects"/>
+                                            <core:Item id="_IDGenItem5"
+                                                key="ACTIVE"
+                                                text="Active Only"/>
+                                            <core:Item id="_IDGenItem6"
+                                                key="COMPLETED"
+                                                text="Completed Only"/>
+                                            <core:Item id="_IDGenItem7"
+                                                key="ON_HOLD"
+                                                text="On Hold Only"/>
+                                        </Select>
+                                    </HBox>
+
+                                    <!-- Bar Chart -->
+                                    <viz:VizFrame
+                                        id="projBarChart"
+                                        uiConfig="{applicationSet:'fiori'}"
+                                        height="250px"
+                                        width="100%"
+                                        vizType="bar">
+                                        <viz:dataset>
+                                            <vizData:FlattenedDataset id="_IDGenFlattenedDataset1"
+                                                data="{dashboard>/charts/projects}">
+                                                <vizData:dimensions>
+                                                    <vizData:DimensionDefinition id="_IDGenDimensionDefinition1"
+                                                        name="Project"
+                                                        value="{dashboard>label}"/>
+                                                </vizData:dimensions>
+                                                <vizData:measures>
+                                                    <vizData:MeasureDefinition id="_IDGenMeasureDefinition1"
+                                                        name="Completion %"
+                                                        value="{dashboard>value}"/>
+                                                </vizData:measures>
+                                            </vizData:FlattenedDataset>
+                                        </viz:dataset>
+                                        <viz:feeds>
+                                            <vizFeeds:FeedItem id="_IDGenFeedItem2"
+                                                uid="categoryAxis"
+                                                type="Dimension"
+                                                values="Project"/>
+                                            <vizFeeds:FeedItem id="_IDGenFeedItem3"
+                                                uid="valueAxis"
+                                                type="Measure"
+                                                values="Completion %"/>
+                                        </viz:feeds>
+                                    </viz:VizFrame>
+
+                                </VBox>
+                            </f:content>
+                        </f:Card>
+                    </VBox>
+
+                    <!-- Processes Bar Chart -->
+                    <VBox id="_IDGenVBox24" width="33%">
+                        <f:Card id="_IDGenCard5">
+                            <f:header>
+                                <card:Header id="_IDGenHeader5"
+                                    title="Processes"
+                                    subtitle="By Scope"/>
+                            </f:header>
+                            <f:content>
+                                <VBox id="_IDGenVBox25" class="sapUiSmallMargin">
+
+                                    <!-- Filter Dropdown -->
+                                    <HBox id="_IDGenHBox13"
+                                        alignItems="Center"
+                                        class="sapUiSmallMarginBottom">
+                                        <Label id="_IDGenLabel17"
+                                            text="Filter: "
+                                            class="sapUiSmallMarginEnd"/>
+                                        <Select
+                                            id="procChartFilter"
+                                            width="180px"
+                                            change="onProcChartFilterChange">
+                                            <core:Item id="_IDGenItem8"
+                                                key="ALL"
+                                                text="All Processes"/>
+                                            <core:Item id="_IDGenItem9"
+                                                key="IN_SCOPE"
+                                                text="In Scope Only"/>
+                                            <core:Item id="_IDGenItem10"
+                                                key="OUT_SCOPE"
+                                                text="Out of Scope Only"/>
+                                        </Select>
+                                    </HBox>
+
+                                    <!-- Bar Chart -->
+                                    <viz:VizFrame
+                                        id="procBarChart"
+                                        uiConfig="{applicationSet:'fiori'}"
+                                        height="250px"
+                                        width="100%"
+                                        vizType="bar">
+                                        <viz:dataset>
+                                            <vizData:FlattenedDataset id="_IDGenFlattenedDataset2"
+                                                data="{dashboard>/charts/processes}">
+                                                <vizData:dimensions>
+                                                    <vizData:DimensionDefinition id="_IDGenDimensionDefinition2"
+                                                        name="Process"
+                                                        value="{dashboard>label}"/>
+                                                </vizData:dimensions>
+                                                <vizData:measures>
+                                                    <vizData:MeasureDefinition id="_IDGenMeasureDefinition2"
+                                                        name="Completion %"
+                                                        value="{dashboard>value}"/>
+                                                </vizData:measures>
+                                            </vizData:FlattenedDataset>
+                                        </viz:dataset>
+                                        <viz:feeds>
+                                            <vizFeeds:FeedItem id="_IDGenFeedItem4"
+                                                uid="categoryAxis"
+                                                type="Dimension"
+                                                values="Process"/>
+                                            <vizFeeds:FeedItem id="_IDGenFeedItem5"
+                                                uid="valueAxis"
+                                                type="Measure"
+                                                values="Completion %"/>
+                                        </viz:feeds>
+                                    </viz:VizFrame>
+
+                                </VBox>
+                            </f:content>
+                        </f:Card>
+                    </VBox>
+
+                </HBox>
+
+                <!-- ═══ REQUIREMENTS TABLE ══════════════════ -->
+                <f:Card id="_IDGenCard6"
+                    width="100%"
+                    class="sapUiSmallMarginBottom">
+                    <f:header>
+                        <card:Header id="_IDGenHeader6"
+                            title="Requirements"
+                            subtitle="{= ${dashboard>/requirements/total} + ' total records'}"
+                            iconSrc="sap-icon://requirement"/>
+                    </f:header>
+                    <f:content>
+                        <Table
+                            id="reqTable"
+                            items="{dashboard>/requirements/list}"
+                            noDataText="No requirements found"
+                            growing="true"
+                            growingThreshold="5">
+                            <columns>
+                                <Column id="_IDGenColumn1" width="100px">
+                                    <Text id="_IDGenText" text="ID"/>
+                                </Column>
+                                <Column id="_IDGenColumn2">
+                                    <Text id="_IDGenText1" text="Title"/>
+                                </Column>
+                                <Column id="_IDGenColumn3" width="130px">
+                                    <Text id="_IDGenText2" text="Status"/>
+                                </Column>
+                                <Column id="_IDGenColumn4" width="100px">
+                                    <Text id="_IDGenText3" text="Priority"/>
+                                </Column>
+                                <Column id="_IDGenColumn5" width="130px">
+                                    <Text id="_IDGenText4" text="Assignee"/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem id="_IDGenColumnListItem">
+                                    <cells>
+                                        <Text id="_IDGenText5" text="{dashboard>id}"/>
+                                        <Text id="_IDGenText6" text="{dashboard>title}"/>
+                                        <ObjectStatus id="_IDGenObjectStatus"
+                                            text="{dashboard>status}"
+                                            state="{path:'dashboard>status', formatter:'.formatStatus'}"/>
+                                        <ObjectStatus id="_IDGenObjectStatus1"
+                                            text="{dashboard>priority}"
+                                            state="{path:'dashboard>priority', formatter:'.formatPriority'}"/>
+                                        <Text id="_IDGenText7" text="{dashboard>assignee}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </f:content>
+                </f:Card>
+
+                <!-- ═══ PROJECTS TABLE ═══════════════════════ -->
+                <f:Card id="_IDGenCard7"
+                    width="100%"
+                    class="sapUiSmallMarginBottom">
+                    <f:header>
+                        <card:Header id="_IDGenHeader7"
+                            title="Projects"
+                            subtitle="{= ${dashboard>/projects/total} + ' total projects'}"
+                            iconSrc="sap-icon://project-definition-triangle"/>
+                    </f:header>
+                    <f:content>
+                        <Table
+                            id="projTable"
+                            items="{dashboard>/projects/list}"
+                            noDataText="No projects found"
+                            growing="true"
+                            growingThreshold="5">
+                            <columns>
+                                <Column id="_IDGenColumn6" width="100px">
+                                    <Text id="_IDGenText8" text="ID"/>
+                                </Column>
+                                <Column id="_IDGenColumn7">
+                                    <Text id="_IDGenText9" text="Name"/>
+                                </Column>
+                                <Column id="_IDGenColumn8" width="130px">
+                                    <Text id="_IDGenText10" text="Status"/>
+                                </Column>
+                                <Column id="_IDGenColumn9" width="130px">
+                                    <Text id="_IDGenText11" text="Manager"/>
+                                </Column>
+                                <Column id="_IDGenColumn10" width="120px">
+                                    <Text id="_IDGenText12" text="Progress"/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem id="_IDGenColumnListItem1">
+                                    <cells>
+                                        <Text id="_IDGenText13" text="{dashboard>id}"/>
+                                        <Text id="_IDGenText14" text="{dashboard>name}"/>
+                                        <ObjectStatus id="_IDGenObjectStatus2"
+                                            text="{dashboard>status}"
+                                            state="{path:'dashboard>status', formatter:'.formatStatus'}"/>
+                                        <Text id="_IDGenText15" text="{dashboard>projectManager}"/>
+                                        <ProgressIndicator id="_IDGenProgressIndicator3"
+                                            percentValue="{dashboard>completionPercentage}"
+                                            showValue="true"
+                                            state="{path:'dashboard>completionPercentage', formatter:'.formatProgress'}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </f:content>
+                </f:Card>
+
+                <!-- ═══ PROCESSES TABLE ══════════════════════ -->
+                <f:Card id="_IDGenCard8"
+                    width="100%"
+                    class="sapUiSmallMarginBottom">
+                    <f:header>
+                        <card:Header id="_IDGenHeader8"
+                            title="Processes"
+                            subtitle="{= ${dashboard>/processes/total} + ' total processes'}"
+                            iconSrc="sap-icon://business-objects-experience"/>
+                    </f:header>
+                    <f:content>
+                        <Table
+                            id="procTable"
+                            items="{dashboard>/processes/list}"
+                            noDataText="No processes found"
+                            growing="true"
+                            growingThreshold="5">
+                            <columns>
+                                <Column id="_IDGenColumn11" width="100px">
+                                    <Text id="_IDGenText16" text="ID"/>
+                                </Column>
+                                <Column id="_IDGenColumn12">
+                                    <Text id="_IDGenText17" text="Name"/>
+                                </Column>
+                                <Column id="_IDGenColumn13" width="130px">
+                                    <Text id="_IDGenText18" text="Category"/>
+                                </Column>
+                                <Column id="_IDGenColumn14" width="100px">
+                                    <Text id="_IDGenText19" text="In Scope"/>
+                                </Column>
+                                <Column id="_IDGenColumn15" width="130px">
+                                    <Text id="_IDGenText20" text="Status"/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem id="_IDGenColumnListItem2">
+                                    <cells>
+                                        <Text id="_IDGenText21" text="{dashboard>id}"/>
+                                        <Text id="_IDGenText22" text="{dashboard>name}"/>
+                                        <Text id="_IDGenText23" text="{dashboard>category}"/>
+                                        <ObjectStatus id="_IDGenObjectStatus3"
+                                            text="{= ${dashboard>inScope} ? 'Yes' : 'No'}"
+                                            state="{= ${dashboard>inScope} ? 'Success' : 'Warning'}"/>
+                                        <ObjectStatus id="_IDGenObjectStatus4"
+                                            text="{dashboard>status}"
+                                            state="{path:'dashboard>status', formatter:'.formatStatus'}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </f:content>
+                </f:Card>
+
+                </VBox>
+            </VBox>
+        </content>
+        
+    </Page>
+</mvc:View>
